@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>ArtDigital 2026 | Élite Digital · Comentarios y +Like</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0a0c12;
+      color: #eef2ff;
+      overflow-x: hidden;
+      cursor: default;
+    }
+    /* PALETA Grises + Azules de impacto */
+    :root {
+      --bg-deep: #07090f;
+      --card-glass: rgba(18, 22, 32, 0.75);
+      --accent-blue: #2b6ef0;
+      --accent-cyan: #00c2ff;
+      --accent-silver: #b9c7d9;
+      --border-glow: rgba(43, 110, 240, 0.5);
+    }
+    /* Fondo Parallax 3D */
+    .hero-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: radial-gradient(circle at 30% 10%, #0e121f, #04060b);
+    }
+    .hero-bg::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(rgba(43, 110, 240, 0.08) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(43, 110, 240, 0.08) 1px, transparent 1px);
+      background-size: 55px 55px;
+      pointer-events: none;
+    }
+    /* Partículas dinámicas */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      background: radial-gradient(circle, #2b6ef0, #00c2ff);
+      border-radius: 50%;
+      opacity: 0.2;
+      animation: floatParticle 20s infinite linear;
+    }
+    @keyframes floatParticle {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.35; }
+      80% { opacity: 0.15; }
+      100% { transform: translateY(-200vh) rotate(360deg); opacity: 0; }
+    }
+    /* Mouse Glow 3D */
+    .mouse-glow {
+      position: fixed;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(43,110,240,0.12) 0%, rgba(0,194,255,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 5;
+    }
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 1.2rem 0;
+      backdrop-filter: blur(18px);
+      background: rgba(10, 12, 20, 0.75);
+      border-bottom: 1px solid rgba(43, 110, 240, 0.4);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      border-radius: 0 0 32px 32px;
+    }
+    .logo-img {
+      height: 52px;
+      filter: drop-shadow(0 0 8px rgba(43,110,240,0.5));
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #cfdeff;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { color: #00c2ff; text-shadow: 0 0 8px rgba(0,194,255,0.5); }
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      padding: 5rem 0 6rem;
+    }
+    .hero-left h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      background: linear-gradient(145deg, #ffffff, #2b6ef0, #00c2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .venezuela-badge {
+      display: inline-flex;
+      background: rgba(43, 110, 240, 0.15);
+      backdrop-filter: blur(12px);
+      padding: 0.5rem 1.4rem;
+      border-radius: 60px;
+      border-left: 3px solid #2b6ef0;
+      margin: 1.2rem 0;
+    }
+    .btn-group { display: flex; gap: 1.2rem; margin-top: 1.8rem; flex-wrap: wrap; }
+    .btn-primary, .btn-outline {
+      padding: 1rem 2.2rem;
+      border-radius: 48px;
+      font-weight: 700;
+      transition: 0.25s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(95deg, #2b6ef0, #0a4bc2);
+      color: white;
+      box-shadow: 0 10px 25px rgba(43,110,240,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 20px 35px rgba(43,110,240,0.6);}
+    .btn-outline { border: 1.8px solid #2b6ef0; color: #00c2ff; background: rgba(0,0,0,0.4); backdrop-filter: blur(6px);}
+    .hero-right img {
+      max-width: 360px;
+      filter: drop-shadow(0 20px 30px rgba(0,0,0,0.6));
+      border-radius: 48px;
+    }
+    .section { padding: 5rem 0; }
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+      background: linear-gradient(135deg, #eef2ff, #2b6ef0, #00c2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    /* GALERÍA DE IMÁGENES DESCOMUNALES: HTML, CSS, JS, SEO, LOGOS, IA, 3D */
+    .visual-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .visual-card {
+      background: rgba(18, 22, 34, 0.8);
+      backdrop-filter: blur(12px);
+      border-radius: 38px;
+      border: 1px solid rgba(43, 110, 240, 0.4);
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      transform-style: preserve-3d;
+    }
+    .visual-card:hover {
+      transform: translateY(-14px) rotateX(3deg) scale(1.02);
+      border-color: #2b6ef0;
+      box-shadow: 0 30px 45px -12px rgba(43,110,240,0.4);
+    }
+    .visual-img {
+      width: 100%;
+      height: 210px;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.6s;
+    }
+    .visual-card:hover .visual-img { transform: scale(1.07);}
+    .visual-info { padding: 1.5rem; }
+    .visual-info h3 { font-size: 1.5rem; display: flex; gap: 0.6rem; align-items: center;}
+    /* Ofertas */
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .offer-card {
+      background: rgba(12, 15, 24, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 42px;
+      padding: 2rem;
+      border: 1px solid rgba(43, 110, 240, 0.3);
+      transition: 0.3s;
+    }
+    .offer-card:hover { transform: translateY(-10px); border-color: #00c2ff; }
+    /* SECCIÓN COMENTARIOS */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .testimonial-card {
+      background: rgba(12, 15, 28, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: 1.8rem;
+      border: 1px solid rgba(43,110,240,0.3);
+      transition: 0.2s;
+    }
+    .testimonial-card:hover { transform: translateY(-6px); border-color: #2b6ef0; }
+    .testimonial-card i.fa-quote-left { color: #2b6ef0; font-size: 1.8rem; opacity: 0.7; }
+    .testimonial-card p { font-size: 1rem; margin: 1rem 0; line-height: 1.4; color: #cfddff;}
+    .testimonial-card h4 { color: #00c2ff; }
+    /* CONTADOR DE LIKES */
+    .like-counter-section {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+    .like-card {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(16px);
+      padding: 1rem 2rem;
+      border-radius: 80px;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.8rem;
+      font-weight: bold;
+      border: 1px solid rgba(43,110,240,0.5);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .like-card:hover { transform: scale(1.02); background: rgba(43,110,240,0.2);}
+    .like-card i { color: #2b6ef0; transition: 0.1s; }
+    .like-card.liked i { color: #ff3366; text-shadow: 0 0 10px #ff3366; animation: likePop 0.3s ease; }
+    @keyframes likePop { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+    /* payment, etc */
+    .payment-methods {
+      background: radial-gradient(circle at 20% 30%, #0c0f1a, #020308);
+      border-radius: 64px;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid #2b6ef0;
+    }
+    .pay-icons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.8rem;
+    }
+    .pay-item {
+      background: #0f121d;
+      padding: 0.7rem 1.5rem;
+      border-radius: 70px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #2a2e40;
+    }
+    .pay-item:hover { transform: translateY(-4px); border-color: #2b6ef0; }
+    .cta-luxury {
+      background: linear-gradient(125deg, #0b0f1a, #010104);
+      border-radius: 58px;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 2px solid #2b6ef0;
+    }
+    .social-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: 1rem 0; }
+    .social-icon-btn {
+      background: #121725;
+      padding: 0.7rem 1.6rem;
+      border-radius: 50px;
+      text-decoration: none;
+      color: white;
+      display: inline-flex;
+      gap: 8px;
+      border: 1px solid rgba(43,110,240,0.4);
+    }
+    .social-icon-btn:hover { background: #2b6ef0; transform: translateY(-4px); }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #25D366;
+      width: 64px;
+      height: 64px;
+      border-radius: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      z-index: 1000;
+      text-decoration: none;
+      color: white;
+    }
+    .footer { background: #05070c; padding: 2rem 0; border-top: 1px solid rgba(43,110,240,0.3); }
+    @media (max-width: 780px) {
+      .hero-left h1 { font-size: 2.7rem; }
+      .container { padding: 0 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="hero-bg"></div>
+<div class="particles" id="particlesContainer"></div>
+<div class="mouse-glow" id="mouseGlow"></div>
+<a href="https://wa.me/584266642562" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<div class="container">
+  <div class="navbar" data-aos="fade-down">
+    <img class="logo-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 80'%3E%3Crect width='300' height='80' fill='none'/%3E%3Ctext x='15' y='52' font-family='Plus Jakarta Sans' font-weight='800' font-size='42' fill='url(%23gradLogo)'%3EART%3C/text%3E%3Ctext x='125' y='52' font-family='Plus Jakarta Sans' font-weight='700' font-size='34' fill='%232b6ef0'%3EDIGITAL%3C/text%3E%3Cdefs%3E%3ClinearGradient id='gradLogo' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='70%25' stop-color='%2300c2ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E" alt="ArtDigital">
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#portafolio">Tecnologías</a></li>
+      <li><a href="#soluciones">Soluciones</a></li>
+      <li><a href="#comentarios">Opiniones</a></li>
+      <li><a href="#contacto2026">Contacto</a></li>
+    </ul>
+  </div>
+
+  <section id="inicio">
+    <div class="hero">
+      <div class="hero-left" data-aos="fade-right">
+        <div class="venezuela-badge"><i class="fas fa-crown"></i> TECNOLOGÍA HECHA EN VENEZUELA · 2026</div>
+        <h1>IMPULSA TU<br>EMPRENDIMIENTO HOY</h1>
+        <p style="font-size: 1.2rem; margin: 1rem 0; color:#b9ceff;">Desarrollo de software a medida, sistemas inteligentes, automatización con Dashboards y escalabilidad Firebase+React.</p>
+        <div class="btn-group">
+          <a href="#portafolio" class="btn-primary">Explorar tecnologías <i class="fas fa-cube"></i></a>
+          <a href="https://wa.me/584266642562" target="_blank" class="btn-outline"><i class="fab fa-whatsapp"></i> Asesoría élite</a>
+        </div>
+      </div>
+      <div class="hero-right" data-aos="flip-left">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23090b14' rx='60'/%3E%3Cpath fill='%232b6ef0' opacity='0.3' d='M100,180 L300,90 L340,240 L150,320 Z'/%3E%3Ctext x='200' y='200' fill='%232b6ef0' font-size='48' font-weight='900' text-anchor='middle'%3EART%3C/text%3E%3Ctext x='200' y='260' fill='%2300c2ff' font-size='26' text-anchor='middle'%3EDIGITAL%3C/text%3E%3Ctext x='200' y='320' fill='%23a0b5ff' font-size='18' text-anchor='middle'%3E2026%20élite%3C/text%3E%3C/svg%3E" alt="ArtDigital Global">
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN IMÁGENES DESCOMUNALES: CSS, HTML, JS, SEO, LOGOS, IA, 3D PARALLAX -->
+  <section id="portafolio" class="section">
+    <h2 class="section-title" data-aos="zoom-in">🚀 Tecnologías & Creatividad Visual</h2>
+    <div class="visual-showcase">
+      <div class="visual-card" data-aos="fade-up"><div class="visual-img" style="background-image: url('https://placehold.co/600x400/0f172a/2b6ef0?text=HTML5+%2B+CSS3+%C3%89pico&font=montserrat');"></div><div class="visual-info"><h3><i class="fab fa-html5"></i> HTML5 / CSS3</h3><p>Estructuras semánticas, animaciones puras, grid, flexbox y efectos 3D.</p></div></div>
+      <div class="visual-card" data-aos="fade-up" data-aos-delay="80"><div class="visual-img" style="background-image: url('https://placehold.co/600x400/111c31/2b6ef0?text=JavaScript+%26+React&font=montserrat');"></div><div class="visual-info"><h3><i class="fab fa-js"></i> JavaScript / React</h3><p>Interactividad avanzada, componentes reutilizables, hooks y ecosistema moderno.</p></div></div>
+      <div class="visual-card" data-aos="fade-up" data-aos-delay="160"><div class="visual-img" style="background-image: url('https://placehold.co/600x400/14223b/2b6ef0?text=SEO+Estrat%C3%A9gico&font=montserrat');"></div><div class="visual-info"><h3><i class="fas fa-chart-line"></i> SEO + Google Ads</h3><p>Posicionamiento global, auditorías técnicas y campañas de alto ROI.</p></div></div>
+      <div class="visual-card" data-aos="fade-up" data-aos-delay="240"><div class="visual-img" style="background-image: url('https://placehold.co/600x400/1a2945/2b6ef0?text=Logo+Design+IA&font=montserrat');"></div><div class="visual-info"><h3><i class="fas fa-paintbrush-pencil"></i> Logos + IA Generativa</h3><p>Branding inteligente con herramientas de IA y diseño conceptual de élite.</p></div></div>
+      <div class="visual-card" data-aos="fade-up" data-aos-delay="320"><div class="visual-img" style="background-image: url('https://placehold.co/600x400/213454/2b6ef0?text=Parallax+3D&font=montserrat');"></div><div class="visual-info"><h3><i class="fas fa-cube"></i> Parallax 3D</h3><p>Efectos de profundidad, scroll interactivo y cámaras en 3 dimensiones.</p></div></div>
+      <div class="visual-card" data-aos="fade-up" data-aos-delay="400"><div class="visual-img" style="background-image: url('https://placehold.co/600x400/2a3f62/2b6ef0?text=Inteligencia+Artificial&font=montserrat');"></div><div class="visual-info"><h3><i class="fas fa-brain"></i> IA & Automatización</h3><p>Modelos predictivos, asistentes inteligentes y automatización de procesos.</p></div></div>
+    </div>
+    <p style="text-align: center; margin: 1rem 0;">✨ Potenciamos cada proyecto con visuales 3D, animaciones fluidas y tecnologías de punta.</p>
+  </section>
+
+  <!-- SOLUCIONES: FisiónV1 y Software a Medida -->
+  <section id="soluciones" class="section">
+    <h2 class="section-title" data-aos="zoom-in">⚡ Sistemas Inteligentes para el Crecimiento Local</h2>
+    <div class="offer-grid">
+      <div class="offer-card" data-aos="fade-up"><div class="offer-icon"><i class="fas fa-microchip" style="font-size: 2.5rem; color:#2b6ef0;"></i></div><h3>FisiónV1</h3><ul class="features-list" style="list-style:none"><li><i class="fas fa-check-circle" style="color:#2b6ef0;"></i> Control Inventarios, Clientes y Pagos</li><li><i class="fas fa-check-circle" style="color:#2b6ef0;"></i> Automatización y Dashboards</li><li><i class="fas fa-check-circle" style="color:#2b6ef0;"></i> Escalabilidad Firebase/React</li></ul></div>
+      <div class="offer-card" data-aos="fade-up" data-aos-delay="150"><div class="offer-icon"><i class="fas fa-rocket" style="font-size: 2.5rem; color:#00c2ff;"></i></div><h3>Software a Medida</h3><ul class="features-list" style="list-style:none"><li><i class="fas fa-check-circle" style="color:#2b6ef0;"></i> CRM, ERP, automatización a medida</li><li><i class="fas fa-check-circle" style="color:#2b6ef0;"></i> Reportes ejecutivos + KPIs</li><li><i class="fas fa-globe"></i> Despliegue GitHub + Firebase Global</li></ul></div>
+      <div class="offer-card" data-aos="fade-up" data-aos-delay="300"><div class="offer-icon"><i class="fas fa-chart-line" style="font-size: 2.5rem; color:#2b6ef0;"></i></div><h3>Dashboards 3D & Analítica</h3><ul class="features-list"><li><i class="fas fa-check-circle"></i> Visualización de datos en tiempo real</li><li><i class="fas fa-check-circle"></i> Automatización de reportes</li><li><i class="fas fa-chart-pie"></i> Decisiones basadas en datos</li></ul></div>
+    </div>
+  </section>
+
+  <!-- CONTADOR DE LIKES DE LA PÁGINA (efecto visual) -->
+  <div class="like-counter-section" data-aos="zoom-in">
+    <div class="like-card" id="likeButton">
+      <i class="far fa-heart" id="likeIcon"></i> <span id="likeCount">2,847</span> <span style="font-size: 1rem;">Me gusta del sitio</span>
+    </div>
+  </div>
+
+  <!-- SECCIÓN DE COMENTARIOS (testimonios reales) -->
+  <section id="comentarios" class="section">
+    <h2 class="section-title" data-aos="zoom-in">💬 Lo que nuestros clientes opinan</h2>
+    <div class="testimonials-grid" data-aos="fade-up">
+      <div class="testimonial-card"><i class="fas fa-quote-left"></i><p>"ArtDigital transformó por completo nuestro sistema de inventarios. El dashboard en tiempo real nos ahorra horas de trabajo. Excelente profesionalismo."</p><h4>- María G. (Caracas)</h4></div>
+      <div class="testimonial-card"><i class="fas fa-quote-left"></i><p>"El equipo desarrollo una web app para nuestros clientes internacionales con React y Firebase. Escalabilidad y diseño impecable. +100% recomendado."</p><h4>- Javier R. (Miami/Colombia)</h4></div>
+      <div class="testimonial-card"><i class="fas fa-quote-left"></i><p>"Me ayudaron a posicionar mi marca con SEO y Google Ads, además de crear un branding único. Los logos y flyers superaron mis expectativas."</p><h4>- Laura F. (Bogotá)</h4></div>
+      <div class="testimonial-card"><i class="fas fa-quote-left"></i><p>"Los cursos online de marketing digital que ofrecen son de otro nivel. Aprendí automatización y diseño web desde cero. Gran equipo."</p><h4>- Andrés M. (México)</h4></div>
+    </div>
+  </section>
+
+  <!-- MÉTODOS DE PAGO (se mantiene) -->
+  <section id="metodos-pago">
+    <div class="payment-methods" data-aos="zoom-in">
+      <h3 style="font-size: 2rem; text-align: center;"><i class="fas fa-coins"></i> Métodos de Pago</h3>
+      <div class="pay-icons">
+        <div class="pay-item"><i class="fab fa-bitcoin"></i> BINANCE <span style="color:#2b6ef0;">(USDT)</span></div>
+        <div class="pay-item"><i class="fas fa-university"></i> Mercantil Money <span>(Panamá)</span></div>
+        <div class="pay-item"><i class="fas fa-wallet"></i> Wally <span>(Pago Móvil/Menudeo)</span></div>
+        <div class="pay-item"><i class="fas fa-exchange-alt"></i> Banco de Venezuela <span>(Pago Móvil)</span></div>
+        <div class="pay-item"><i class="fas fa-percent"></i> Zinli / Opciones Flex</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto2026">
+    <div class="cta-luxury" data-aos="fade-up">
+      <i class="fas fa-chalkboard-user" style="font-size: 2.8rem; color: #2b6ef0;"></i>
+      <h2 style="font-size: 2.2rem; margin: 0.8rem 0;">¡TRANSFORMA TU NEGOCIO AHORA!</h2>
+      <div class="social-links">
+        <a href="https://www.tiktok.com/@jclc0206" target="_blank" class="social-icon-btn"><i class="fab fa-tiktok"></i> @jclc0206</a>
+        <a href="https://www.tiktok.com/@artdigitalvzla" target="_blank" class="social-icon-btn"><i class="fab fa-tiktok"></i> @artdigitalvzla</a>
+        <a href="https://www.instagram.com/artdigitalvzla" target="_blank" class="social-icon-btn"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="https://wa.me/584266642562" target="_blank" class="social-icon-btn"><i class="fab fa-whatsapp"></i> WhatsApp Directo</a>
+      </div>
+      <div style="margin-top: 1rem;"><span style="background: rgba(43,110,240,0.2); padding: 0.6rem 1.6rem; border-radius: 60px;"><i class="fab fa-firebase"></i> Firebase · <i class="fab fa-github"></i> GitHub · Élite 2026</span></div>
+    </div>
+  </section>
+  <div class="footer"><div class="container" style="display: flex; justify-content: space-between;"><div>© 2026 ArtDigital — Tecnología hecha en Venezuela 🇻🇪</div><div><i class="fab fa-react"></i> React + Firebase + IA</div></div></div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 900, once: false });
+  // Mouse Glow
+  const glow = document.getElementById('mouseGlow');
+  document.addEventListener('mousemove', (e) => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+  // Partículas
+  const container = document.getElementById('particlesContainer');
+  for(let i=0;i<90;i++){ let p=document.createElement('div'); p.classList.add('particle'); let s=Math.random()*5+2; p.style.width=s+'px'; p.style.height=s+'px'; p.style.left=Math.random()*100+'%'; p.style.animationDelay=Math.random()*20+'s'; p.style.animationDuration=12+Math.random()*15+'s'; container.appendChild(p); }
+  // CONTADOR DE LIKES CON LOCALSTORAGE Y ANIMACIÓN
+  const likeBtn = document.getElementById('likeButton');
+  const likeIcon = document.getElementById('likeIcon');
+  const likeCountSpan = document.getElementById('likeCount');
+  let count = 2847;
+  if(localStorage.getItem('artdigital_liked')) { 
+    count = parseInt(localStorage.getItem('artdigital_likes')) || 2847;
+    likeCountSpan.innerText = count.toLocaleString();
+    likeIcon.className = "fas fa-heart";
+    likeBtn.classList.add('liked');
+  } else {
+    let stored = localStorage.getItem('artdigital_likes');
+    if(stored) count = parseInt(stored);
+    likeCountSpan.innerText = count.toLocaleString();
+  }
+  likeBtn.addEventListener('click', () => {
+    const already = localStorage.getItem('artdigital_liked');
+    if(!already) {
+      count++;
+      localStorage.setItem('artdigital_likes', count);
+      localStorage.setItem('artdigital_liked', 'true');
+      likeCountSpan.innerText = count.toLocaleString();
+      likeIcon.className = "fas fa-heart";
+      likeBtn.classList.add('liked');
+      likeIcon.style.animation = 'likePop 0.3s ease';
+      setTimeout(() => { likeIcon.style.animation = ''; }, 300);
+    } else {
+      // si ya dió like, no suma pero muestra efecto
+      likeIcon.style.animation = 'likePop 0.3s ease';
+      setTimeout(() => { likeIcon.style.animation = ''; }, 300);
+    }
+  });
+  document.querySelectorAll('.nav-links a, .btn-primary[href^="#"], .btn-outline[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) { const hash=this.getAttribute('href'); if(hash && hash.startsWith('#')){ e.preventDefault(); document.querySelector(hash)?.scrollIntoView({behavior:'smooth'}); } });
+  });
+  window.addEventListener('scroll', () => { document.querySelector('.hero-bg').style.transform = `translateY(${window.scrollY * 0.02}px)`; });
+  console.log("ArtDigital 2026 · Sección comentarios, contador de likes, imágenes 3D/IA/SEO/JS/CSS, diseño descomunal.");
+</script>
+</body>
+</html>
